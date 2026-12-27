@@ -1,0 +1,51 @@
+id,doi,group,strong,strong_type,basis,conditional_full_cc,future_info,blind_S1,blind_S2,blind_S2w,blind_S3,blind_S4,reason,change
+NC018,10.1109/access.2020.3047732,nasa_calce,no,,,no,undetermined,no,no,no,no,unclear,,
+NC019,10.1109/access.2020.3007046,nasa_calce,no,,,no,undetermined,no,unclear,unclear,no,unclear,,
+NC020,10.1109/access.2019.2891063,nasa_calce,no,,,no,no,no,unclear,yes,no,no,,
+NC024,10.1109/access.2020.3005229,nasa_calce,no,,,no,undetermined,no,no,yes,no,yes,,
+NC045,10.3390/en15124399,nasa_calce,no,,,no,undetermined,no,unclear,yes,unclear,unclear,,was strong: content of the discharge input vector not specified -> unclear
+NC047,10.3390/app15137555,nasa_calce,no,,,yes,undetermined,no,no,no,yes,unclear,,
+NC054,10.1109/access.2019.2939593,nasa_calce,no,,,no,undetermined,no,no,yes,no,unclear,,
+NC056,10.3390/app15020516,nasa_calce,yes,P2,interpretation,yes,undetermined,no,yes,no,yes,yes,HI4 = time of peak discharge temperature; r >= 0.9997 with capacity in its Table 2,was conditional only: now also strong
+NC057,10.3390/batteries9020120,nasa_calce,no,,,no,no,no,no,yes,no,no,,
+NC058,10.3390/wevj15090385,nasa_calce,no,,,no,undetermined,unclear,unclear,unclear,unclear,unclear,,
+NC060,10.3390/batteries9060329,nasa_calce,no,,,no,no,no,no,yes,no,no,,
+NC062,10.3390/en16114423,nasa_calce,no,,,no,no,no,no,no,no,no,,
+NC064,10.1109/access.2024.3392432,nasa_calce,no,,,no,undetermined,no,no,yes,no,unclear,,
+NC072,10.1109/access.2020.2995899,nasa_calce,yes,P2,explicit,yes,no,no,yes,no,yes,no,g3 = discharge time 3.7 to 2.7 V (cut-off); final formula uses g3 alone,
+NC078,10.3390/math11204263,nasa_calce,yes,P3,interpretation,yes,yes,no,no,no,yes,yes,min-max per feature curve; whole-life span not stated,
+NC083,10.3390/batteries11060217,nasa_calce,no,,,no,no,no,no,no,yes,no,,integral of the energy curve; limits and direction ambiguous -> unclear
+NC094,10.3390/en18051236,nasa_calce,no,,,yes,undetermined,no,no,no,yes,yes,,
+NC098,10.3390/pr13010158,nasa_calce,no,,,no,undetermined,no,no,no,unclear,unclear,,
+NC102,10.3390/electronics13203991,nasa_calce,no,,,no,undetermined,no,no,no,unclear,yes,,
+NC103,10.3390/en16052313,nasa_calce,no,,,no,no,no,unclear,unclear,no,no,,
+NC104,10.3390/app15073592,nasa_calce,no,,,yes,undetermined,no,no,no,yes,yes,,
+NC109,10.3390/su17094014,nasa_calce,yes,P2,explicit,no,no,no,yes,no,no,no,H1 = time of lowest discharge voltage; H1-H3 stated as final selection,
+NC113,10.3390/su16156316,nasa_calce,yes,P1,explicit,no,undetermined,yes,no,no,no,yes,F3 is the Coulomb-counted charge capacity,
+NC146,10.3390/wevj15030075,nasa_calce,no,,,no,no,no,no,yes,no,no,,
+NC122,10.3390/en18174697,nasa_calce,yes,P3,explicit,yes,yes,no,no,no,yes,yes,"min-max across all cycles of a given battery, leave-one-battery-out",
+MO01,10.1038/s41467-025-56485-7,mit_other,no,,,no,undetermined,no,no,no,no,unclear,,
+MO02,10.1109/tte.2021.3129479,mit_other,no,,,no,no,no,no,no,no,no,,
+MO03,10.1016/j.jpowsour.2023.233139,mit_other,no,,,no,no,no,no,no,no,no,,
+MO04,10.1109/tte.2023.3267124,mit_other,no,,,yes,no,no,no,no,yes,no,,
+MO05,10.1038/s44172-024-00304-2,mit_other,no,,,no,no,no,no,yes,no,no,,
+MO06,10.1016/j.est.2024.113502,mit_other,no,,,no,no,no,no,no,no,no,,
+MO07,10.1109/tmech.2022.3201010,mit_other,yes,P2,interpretation,no,no,no,yes,no,no,no,time-synchronised full 4C discharge; time index taken to encode duration,
+MO08,10.1109/tte.2023.3240617,mit_other,no,,,no,undetermined,unclear,no,no,unclear,unclear,,
+MO09,10.3390/electronics14071290,mit_other,no,,,no,undetermined,no,no,no,no,unclear,,
+MO10,10.3390/batteries11020049,mit_other,no,,,no,no,no,no,no,no,no,,"was strong: discharge features introduced, but final selection lists CTEVI, CCEVI, ICP, ICPA only"
+MO11,10.1038/s41467-024-48779-z,mit_other,yes,P3,explicit,no,yes,no,no,no,no,unclear,scope not in text; per-cell whole-life min-max confirmed in released code,
+MO12,10.1109/tte.2024.3470551,mit_other,no,,,no,undetermined,no,no,no,no,unclear,,
+MO13,10.3390/batteries10090324,mit_other,no,,,no,no,no,no,no,no,no,,
+MO14,10.3390/batteries9110539,mit_other,no,,,no,undetermined,no,no,no,no,unclear,,was conditional: charging window 3.4/3.7-4.2 V is partial
+MO15,10.3390/en17010206,mit_other,no,,,no,no,no,yes,yes,no,no,,"was strong: full-window model finally uses feature set B (variance + temperature), a weak statistic"
+MO16,10.3390/math13142247,mit_other,no,,,no,undetermined,no,no,unclear,no,unclear,,
+MO17,10.3389/fenrg.2023.1178151,mit_other,no,,,no,no,no,no,unclear,no,no,,
+MO18,10.3390/batteries9010007,mit_other,no,,,no,undetermined,no,no,no,no,unclear,,
+MO19,10.3390/batteries8110209,mit_other,yes,P1,interpretation,no,undetermined,yes,no,no,no,unclear,charged Ah is an input signal; recommended model uses only 60-100% SOC window,
+MO20,10.3389/fenrg.2023.1205165,mit_other,no,,,no,undetermined,no,no,unclear,no,unclear,,
+MO21,10.3390/batteries8100151,mit_other,no,,,no,no,no,no,no,no,no,,
+MO22,10.3390/batteries10090326,mit_other,no,,,no,no,unclear,unclear,unclear,unclear,no,,candidate pool contains capacity-equivalent inputs; final subset not reported -> unclear
+MO23,10.3390/electronics13163244,mit_other,yes,P3,interpretation,no,yes,no,unclear,yes,no,yes,life-stage labels from full capacity curve of every cell incl. leave-one-out test cell,was unclear: now strong by interpretation
+MO24,10.3390/en18225865,mit_other,yes,P2,explicit,no,undetermined,no,yes,no,no,unclear,discharge time tau at constant 4C is a scalar input,
+MO25,10.3390/wevj14010014,mit_other,no,,,no,undetermined,no,no,no,no,yes,,

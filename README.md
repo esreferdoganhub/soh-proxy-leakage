@@ -20,7 +20,7 @@ The study asks two questions:
 | Partial discharge curve (≈28 % of capacity, median over 124 cells) | Recovers 76 % of the full-curve accuracy gain |
 | PINN audit (Wang et al., 2024), 4 datasets, 82 test cells | Untuned gradient boosting beats the PINN in 10 of 11 experiments (authors' preprocessing: 0.79 % vs 0.93 %; training-set normalisation: 0.66 % vs 0.73 %). The MIT features of this audit contain a capacity proxy (CC Q + CV Q and CC charging time); without MIT the result is 9 of 10 |
 | Larger tuning budget (50 configurations per model) | Ranking unchanged: with BMS signals gradient boosting 1.42 % < Transformer 1.55 % < LSTM 1.71 % |
-| Literature survey, 50 open-access SOH papers (49 in order of citation count, plus the audited PINN paper added by hand) | 12 use a strong proxy (capacity-equivalent input or lifetime normalisation) as reported in their methods, 9 use full constant-current charge time (3 use both); 22 split cycles of the same cell between training and test; 12 report a simple baseline; 2 of 37 checked papers share code |
+| Literature survey, 50 open-access SOH papers (49 in order of citation count, plus the audited PINN paper added by hand) | 11 use a strong proxy (capacity-equivalent input or whole-life preprocessing): 6 explicitly and 5 by our interpretation; 8 use full constant-current charge time (4 use both); 22 split cycles of the same cell between training and test; 12 report a simple baseline; 2 of 37 checked papers share code |
 | Proxies from the literature on NASA PCoE and CALCE CS2 cells (leave-one-cell-out) | Discharge time to the cut-off voltage (2.7 V) lowers MAE 5.5× (NASA, 2.94 % → 0.54 %) and 33× (CALCE, 2.85 % → 0.09 %); errors reported in the literature on these cells (median 0.18–0.61 %) sit in the range of our proxy runs |
 
 All errors are cell-averaged mean absolute errors in % of nominal capacity. Full tables are in `results/`, figures in `figures/`.
@@ -106,8 +106,8 @@ python scripts/nasa_calce_proxy.py
 ### 4. Literature survey
 
 `results/lit_proxy_survey/` holds the protocol, the OpenAlex candidate lists with the exact queries, the coding of 50 papers,
-a second pass over every positive code (negative codes were not re-checked), the code-availability check and the errors the papers report.
-Screening and coding were done with an AI assistant (Claude) following the protocol. Evidence quotes are limited to 15 words. Full texts of the papers are not included.
+a second pass over every positive code, a blind re-reading of all 50 papers (`blind_codes.csv`), the resulting final codes (`final_codes.csv`, used in the paper), the code-availability check and the errors the papers report.
+Screening, coding, re-reading and the resolution of disagreements were done with an AI assistant (Claude); no code was verified by a second human reader. Evidence quotes are limited to 15 words. Full texts of the papers are not included.
 
 ### 5. Figures
 
