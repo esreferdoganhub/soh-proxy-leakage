@@ -5,7 +5,7 @@ Honest protocol = S2 (leave-one-cell-out) + N1 (train-only normalization). Cell-
 |---|---|---|
 | F0 realistic (charge window) | 2.94 (HGB) | 2.85 (HGB) |
 | F1 + full CC charge time | 2.19 (ridge) | 0.89 (ridge) |
-| F2p + "partial" discharge 3.8→3.5 V (covers 39–56 % / ~80 % of capacity) | 2.79 (HGB) | 1.22 (HGB) |
+| F2p + "partial" discharge 3.8→3.5 V (window covers 34–44 % / 62–64 % of capacity; 39–56 % / 79–83 % discharged from full charge to 3.5 V) | 2.79 (HGB) | 1.22 (HGB) |
 | F2 + discharge time to cutoff | 0.54 (ridge) | 0.09 (ridge) |
 | F3 + charge capacity | 1.35 (HGB) | 0.53 (ridge) |
 | training mean | 8.56 | 11.94 |

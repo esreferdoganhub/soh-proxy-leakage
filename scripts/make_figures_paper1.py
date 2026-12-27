@@ -34,13 +34,13 @@ MODEL = {  # renk, işaret, etiket
 }
 FEATS = ["ops", "cycle", "curve@3.2", "curve@3.1", "curve@3.0", "curve@2.0", "leaky"]
 FEAT_LABEL = {
-    "ops": "BMS signals only\n(internal resistance,\ntemperature, charge time)",
+    "ops": "BMS signals",
     "cycle": "+ cycle count",
-    "curve@3.2": "+ discharge curve ≥3.2 V\n(~28 % of capacity)",
-    "curve@3.1": "+ curve ≥3.1 V (~66 %)",
-    "curve@3.0": "+ curve ≥3.0 V (~81 %)",
-    "curve@2.0": "+ full discharge curve",
-    "leaky": "+ charge capacity\n(proxy feature)",
+    "curve@3.2": "+ curve ≥3.2 V (28 %)",
+    "curve@3.1": "+ curve ≥3.1 V (66 %)",
+    "curve@3.0": "+ curve ≥3.0 V (81 %)",
+    "curve@2.0": "+ full curve",
+    "leaky": "+ charge capacity (proxy)",
 }
 
 mpl.rcParams.update({  # OriginLab görünümü: kapalı çerçeve, içe tikler, ızgara yok, Arial
@@ -126,7 +126,7 @@ def fig2(s):
     ax.set_yticklabels([FEAT_LABEL[f] for f in feats], fontsize=7.8)
     ax.set_xlabel("SOH error, cell-averaged mean absolute error (% of nominal)\nwith 95 % bootstrap confidence interval over cells")
     ax.set_xlim(0.6, 2.45)
-    ax.legend(loc="upper center", bbox_to_anchor=(0.45, 1.13), ncol=3, fontsize=7.6, handletextpad=0.3, columnspacing=1.0)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.08), ncol=5, fontsize=6.8, handletextpad=0.3, columnspacing=0.8)
     ax.text(2.43, base[-2] - 0.62, "HAT-Net not run on ≥3.1 V / ≥3.0 V sets (cost)", ha="right", fontsize=6.8, color=INK2)
     grid(ax)
     save(fig, "fig2_model_comparison")
@@ -135,7 +135,7 @@ def fig2(s):
 # ─────────────── Şekil 3: kısmi eğri doz-yanıt ───────────────
 def fig3(s):
     x = {"ops": 0, "curve@3.2": 28, "curve@3.1": 66, "curve@3.0": 81, "curve@2.0": 100}  # 124 hücrenin medyan kapsamı (mit_all_curves.npz)
-    fig, ax = plt.subplots(figsize=(4.2, 3.0))
+    fig, ax = plt.subplots(figsize=(3.3, 2.7))  # tight bbox → ~sütun genişliği (3.07 in)
     for m in ["hgb", "lstm", "transformer"]:
         c, mk, lab = MODEL[m]
         d = s[(s.model == m) & s.features.isin(x)].copy()
@@ -172,7 +172,7 @@ def fig4():
     ncell = n.groupby(level=0).sum().loc[order]
     fig, axes = plt.subplots(1, 2, figsize=(6.6, 2.8), sharey=True)
     titles = {"A": "Authors' preprocessing\n(per-cell whole-life normalisation)",
-              "F": "Deployable preprocessing\n(training-set normalisation only)"}
+              "F": "Training-set normalisation\n(no future information)"}
     x = np.arange(len(order))
     bw = 0.36
     for ax, cond in zip(axes, ["A", "F"]):
@@ -198,8 +198,8 @@ def fig4():
 def fig5(s):
     d = pd.read_csv(R / "mit_tuned" / "final_per_cell.csv")
     secs = d.drop_duplicates(["features", "model", "seed", "fold"]).groupby("model").secs.median()
-    fig, ax = plt.subplots(figsize=(4.2, 3.0))
-    lab_off = {"hgb": (1.3, 0.0), "lstm": (1.3, 0.0), "transformer": (1.3, 0.0), "ridge": (1.6, 0.0), "hat_net": (0.62, 0.0)}
+    fig, ax = plt.subplots(figsize=(3.3, 2.7))  # tight bbox → ~sütun genişliği (3.07 in)
+    lab_off = {"hgb": (0.7, 0.0), "lstm": (0.7, 0.0), "transformer": (1.3, 0.0), "ridge": (1.6, 0.0), "hat_net": (0.62, 0.0)}
     for m in ["ridge", "hgb", "lstm", "transformer", "hat_net"]:
         c, mk, lab = MODEL[m]
         r = s[(s.model == m) & (s.features == "ops")].iloc[0]
@@ -212,8 +212,8 @@ def fig5(s):
     ax.set_xscale("log")
     ax.set_xlim(0.02, 2000)
     ax.set_ylim(1.2, 2.4)
-    ax.set_xlabel("Training time per fit on a laptop (s, log scale)")
-    ax.set_ylabel("SOH mean absolute error (% of nominal),\nBMS signals only")
+    ax.set_xlabel("Training time per fit (s, log scale)")
+    ax.set_ylabel("SOH mean absolute error\n(% of nominal)")
     grid(ax, "y")
     save(fig, "fig5_cost_accuracy")
 

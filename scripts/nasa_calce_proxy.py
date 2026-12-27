@@ -63,6 +63,15 @@ def inner_alpha(tr, cols, scheme, mode, full):
     return ba
 
 
+def coverage(d):
+    """3.8→3.5 V deşarj penceresi: pencerenin kendi payı ve tam şarjdan 3.5 V'a kadarki toplam pay (hücre medyanı)."""
+    amp = d.dataset.map({"NASA": 2.0, "CALCE": 1.1})                  # sabit deşarj akımı (A)
+    c = d.assign(window_share=d.dis_time_win * amp / 3600 / d.capacity, from_full_to_3p5V_share=d.dis_q_at_win_end / d.capacity)
+    c = c.groupby(["dataset", "cell"])[["window_share", "from_full_to_3p5V_share"]].median()
+    c.to_csv(OUT / "partial_window_coverage.csv")
+    return c
+
+
 def run():
     d = load(); rows = []
     for ds in ["NASA", "CALCE"]:
@@ -89,8 +98,7 @@ def run():
     r.to_csv(OUT / "per_cell.csv", index=False)
     s = r.groupby(["dataset", "scheme", "norm", "model", "rung"]).mae.mean().unstack("rung")[list(RUNGS)]
     s.to_csv(OUT / "summary.csv")
-    cov = d.assign(cov=d.dis_q_at_win_end / d.capacity).groupby(["dataset", "cell"])["cov"].median()
-    cov.to_csv(OUT / "partial_window_coverage.csv")
+    cov = coverage(d)
     n = d.groupby(["dataset", "cell"]).size(); n.to_csv(OUT / "n_cycles.csv")
     return s, cov, n
 

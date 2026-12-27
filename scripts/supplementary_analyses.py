@@ -1,10 +1,11 @@
-"""Ek analizler (hakem yanıtları): üç sonuç dosyasını yeniden üretir.
+"""Ek analizler (hakem yanıtları): dört sonuç dosyasını yeniden üretir.
 
   results/mit_tuned_k50/k8_vs_k50.csv              K=8 ve K=50 ayar bütçesi karşılaştırması
   results/pinn4soh_audit/hgb_sensitivity.csv       PINN denetiminde HGB'nin 4 ayara duyarlılığı
   results/pinn4soh_audit/lifetime_cv_hypothesis.csv ömür CV'si hipotezi (keşifsel, sonradan)
+  results/pinn4soh_audit/mit_charge_proxy.csv      MIT denetim özelliklerindeki kapasite vekili
 
-Kullanım: python scripts/supplementary_analyses.py [k50] [hgb] [lifecv]
+Kullanım: python scripts/supplementary_analyses.py [k50] [hgb] [lifecv] [mitproxy]
 """
 import sys
 from pathlib import Path
@@ -73,8 +74,30 @@ def lifetime_cv():
     d.to_csv(R / "pinn4soh_audit" / "lifetime_cv_hypothesis.csv", index=False)
 
 
+def mit_charge_proxy():
+    """PINN denetiminin MIT özelliklerinde kapasite vekili var mı; MIT çıkarılınca HGB–PINN karşılaştırması."""
+    import pinn4soh_audit as au
+    e = next(x for x in au.experiments() if x["dataset"] == "MIT")
+    cells = [au.read_cell(f, e["nominal"]) for f in e["train"] + e["test"]]
+    cells = [g.assign(**{"CC Q + CV Q": g["CC Q"] + g["CV Q"]}) for g in cells]
+    allc = pd.concat(cells)
+    gap = allc.capacity * e["nominal"] - allc["CC Q + CV Q"]          # read_cell kapasiteyi nominale böler
+    print("Q_dis - (CC Q + CV Q) [Ah]: median %.3f, IQR %.3f-%.3f" % tuple(gap.quantile([.5, .25, .75])))
+    t = pd.DataFrame([dict(feature=c, median_within_cell_r=np.nanmedian([g[c].corr(g.capacity) for g in cells]),
+                           pooled_r=allc[c].corr(allc.capacity)) for c in allc.columns if c != "capacity"])
+    t = t.sort_values("median_within_cell_r", key=abs, ascending=False); print(t.head(4).round(3).to_string(index=False))
+    t.to_csv(R / "pinn4soh_audit" / "mit_charge_proxy.csv", index=False)
+    a = pd.read_csv(R / "pinn4soh_audit" / "preprocessing_audit.csv")
+    p = pd.read_csv(R / "pinn4soh_audit" / "pinn_results.csv").groupby(["dataset", "group", "cond"]).MAE.mean().unstack()
+    h = a[a.model == "hgb"].pivot_table(index=["dataset", "group"], columns="cond", values="MAE").drop("MIT")
+    for c in "AF":
+        x, y = h[c], p[c].loc[h.index]
+        print(f"without MIT, {c}: HGB better in {int((x < y).sum())}/{len(x)}, p={wilcoxon(x, y).pvalue:.3f}")
+
+
 if __name__ == "__main__":
-    which = sys.argv[1:] or ["k50", "hgb", "lifecv"]
+    which = sys.argv[1:] or ["k50", "hgb", "lifecv", "mitproxy"]
     if "k50" in which: k8_vs_k50()
     if "hgb" in which: hgb_sensitivity()
     if "lifecv" in which: lifetime_cv()
+    if "mitproxy" in which: mit_charge_proxy()
