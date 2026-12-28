@@ -107,7 +107,7 @@ python scripts/nasa_calce_proxy.py
 
 `results/lit_proxy_survey/` holds the protocol, the OpenAlex candidate lists with the exact queries, the coding of 50 papers,
 a second pass over every positive code, a blind re-reading of all 50 papers (`blind_codes.csv`), the resulting final codes (`final_codes.csv`, used in the paper), the code-availability check and the errors the papers report.
-Screening, coding, re-reading and the resolution of disagreements were done with an AI assistant (Claude); no code was verified by a second human reader. Evidence quotes are limited to 15 words. Full texts of the papers are not included.
+Screening, coding, re-reading and the resolution of disagreements were done with an AI assistant (Claude); the author then checked the 11 strong classifications against the articles and agreed with all of them (this check was not blind). The other codes were not verified by a human reader. Evidence quotes are limited to 15 words. Full texts of the papers are not included.
 
 ### 5. Figures
 

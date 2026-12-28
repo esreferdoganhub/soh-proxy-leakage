@@ -8,7 +8,7 @@ Readers (AI instances) did not see earlier codes; disagreements resolved against
 | at least one | 9 | 6 | 15 |
 
 Without the hand-added MO11: 10 of 49 use a strong proxy.
-Removed from strong: MO10, MO15, NC045. Added: NC056, MO23. Removed from full CC: MO14. No human verification yet.
+Removed from strong: MO10, MO15, NC045. Added: NC056, MO23. Removed from full CC: MO14. The author checked the 11 strong classifications against the articles and agreed with all of them (not blind); the other codes were not verified by a human reader.
 
 # First and second pass (2026-10-21; proxy counts superseded, split and baseline counts still valid)
 50 papers (25 NASA/CALCE, 25 MIT/other), taken in order of OpenAlex citation count (2019–2025) where the open-access full text could be retrieved; median citations 27.5 (range 4–875), so not the most cited papers of the field.
